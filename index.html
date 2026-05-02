@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Processes Simulation | Class 10 NCERT</title>
+    <meta name="description" content="Interactive biological simulation of Life Processes for Class 10 NCERT Science covering Nutrition, Respiration, Transportation, and Excretion.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">🌿</div>
+                <h1>Life<span>Pro</span></h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <p class="menu-label">SIMULATIONS</p>
+                <ul id="nav-list">
+                    <li class="nav-item active" data-target="home">
+                        <span class="icon">🏠</span> Home
+                    </li>
+                    <li class="nav-item" data-target="photosynthesis">
+                        <span class="icon">☀️</span> Photosynthesis
+                    </li>
+                    <li class="nav-item" data-target="digestion">
+                        <span class="icon">🍎</span> Human Digestion
+                    </li>
+                    <li class="nav-item" data-target="breathing">
+                        <span class="icon">🫁</span> Human Breathing
+                    </li>
+                    <li class="nav-item" data-target="circulation">
+                        <span class="icon">❤️</span> Double Circulation
+                    </li>
+                    <li class="nav-item" data-target="excretion">
+                        <span class="icon">💧</span> Excretion (Nephron)
+                    </li>
+                    <li class="nav-item" data-target="plant-transport">
+                        <span class="icon">🌱</span> Plant Transport
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Class 10 Biology</p>
+                <p>NCERT Syllabus</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <h2 id="current-module-title">Home</h2>
+                <div class="controls">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">🌓</button>
+                </div>
+            </header>
+
+            <!-- Simulation Canvas -->
+            <div class="simulation-canvas" id="canvas-container">
+                
+                <!-- Home Module -->
+                <div class="module active" id="module-home">
+                    <div class="hero">
+                        <h1>Interactive Life Processes</h1>
+                        <p>Explore the intricate biological processes of life through dynamic simulations with realistic diagrams.</p>
+                        <div class="hero-cards">
+                            <div class="card" onclick="document.querySelector('[data-target=\'photosynthesis\']').click()">Nutrition</div>
+                            <div class="card" onclick="document.querySelector('[data-target=\'breathing\']').click()">Respiration</div>
+                            <div class="card" onclick="document.querySelector('[data-target=\'circulation\']').click()">Transportation</div>
+                            <div class="card" onclick="document.querySelector('[data-target=\'excretion\']').click()">Excretion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photosynthesis Module -->
+                <div class="module" id="module-photosynthesis">
+                    <div class="simulation-area">
+                        <div class="scene leaf-scene">
+                            <div class="sun"></div>
+                            <div class="diagram-container">
+                                <img src="plant_leaf_photosynthesis.png" alt="Plant Leaf" class="real-diagram">
+                                <div class="overlay-particles">
+                                    <div class="particles h2o-particles"></div>
+                                    <div class="particles co2-particles"></div>
+                                    <div class="particles o2-particles"></div>
+                                    <div class="particles glucose-particles"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Photosynthesis Process</h3>
+                        <p>6CO₂ + 6H₂O + Light → C₆H₁₂O₆ + 6O₂</p>
+                        <div class="controls-panel">
+                            <button id="btn-sunlight" class="sim-btn">Toggle Sunlight</button>
+                            <button id="btn-water" class="sim-btn">Supply Water</button>
+                            <button id="btn-co2" class="sim-btn">Add CO₂</button>
+                        </div>
+                        <div class="status-box" id="status-photosynthesis">Waiting for inputs...</div>
+                    </div>
+                </div>
+
+                <!-- Digestion Module -->
+                <div class="module" id="module-digestion">
+                    <div class="simulation-area">
+                        <div class="diagram-container">
+                            <img src="human_digestive_system.png" alt="Human Digestive System" class="real-diagram">
+                            <div class="food-bolus"></div>
+                        </div>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Alimentary Canal Digestion</h3>
+                        <div class="controls-panel">
+                            <button id="btn-eat" class="sim-btn">Start Digestion</button>
+                            <button id="btn-reset-digestion" class="sim-btn outline">Reset</button>
+                        </div>
+                        <div class="status-box" id="status-digestion">Click 'Start Digestion' to begin.</div>
+                        <div class="organ-details" id="organ-details"></div>
+                    </div>
+                </div>
+
+                <!-- Breathing Module -->
+                <div class="module" id="module-breathing">
+                    <div class="simulation-area">
+                        <div class="diagram-container breathing-container">
+                            <img src="human_respiratory_system.png" alt="Human Respiratory System" class="real-diagram lungs-img">
+                            <div class="diaphragm-overlay"></div>
+                            <div class="air-particles"></div>
+                        </div>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Human Breathing & Gas Exchange</h3>
+                        <div class="controls-panel">
+                            <button id="btn-inhale" class="sim-btn">Inhale</button>
+                            <button id="btn-exhale" class="sim-btn">Exhale</button>
+                        </div>
+                        <div class="status-box" id="status-breathing">Relaxed state.</div>
+                    </div>
+                </div>
+
+                <!-- Double Circulation Module -->
+                <div class="module" id="module-circulation">
+                    <div class="simulation-area">
+                        <div class="diagram-container circulation-container">
+                            <div class="label-lungs">Lungs (Pulmonary)</div>
+                            
+                            <!-- Visible Blood Vessels Connecting to Heart -->
+                            <svg class="vessel-paths" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; top:0; left:0; z-index: 1; pointer-events: none;">
+                                <!-- Blue (Deoxygenated) Tubes -->
+                                <path d="M 40 80 L 40 50" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.4"/>
+                                <path d="M 45 65 L 55 35 L 50 15" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.4"/>
+                                
+                                <!-- Red (Oxygenated) Tubes -->
+                                <path d="M 60 15 L 65 45" stroke="#ef4444" stroke-width="3" fill="none" opacity="0.4"/>
+                                <path d="M 55 65 L 45 35 L 50 80" stroke="#ef4444" stroke-width="3" fill="none" opacity="0.4"/>
+                            </svg>
+
+                            <img src="human_heart_circulation.png" alt="Human Heart" class="real-diagram heart-img">
+                            
+                            <!-- Chamber Labels Overlay -->
+                            <div class="chamber-label" style="top: 45%; left: 35%;">Right Atrium</div>
+                            <div class="chamber-label" style="top: 60%; left: 40%;">Right Ventricle</div>
+                            <div class="chamber-label" style="top: 45%; left: 60%;">Left Atrium</div>
+                            <div class="chamber-label" style="top: 60%; left: 55%;">Left Ventricle</div>
+                            
+                            <!-- Vessel Labels Overlay -->
+                            <div class="vessel-label" style="top: 25%; left: 30%;">Vena Cava</div>
+                            <div class="vessel-label" style="top: 30%; left: 65%;">Aorta</div>
+                            <div class="vessel-label" style="top: 35%; left: 40%;">Pulm. Artery</div>
+                            <div class="vessel-label" style="top: 40%; left: 70%;">Pulm. Vein</div>
+
+                            <div class="label-body">Body Organs (Systemic)</div>
+                            <div class="blood-flow-particles">
+                                <!-- Particles injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Double Circulation</h3>
+                        <p>Figure-eight flow of Oxygenated (Red) & Deoxygenated (Blue) blood.</p>
+                        <div class="controls-panel">
+                            <button id="btn-heartbeat" class="sim-btn">Start Circulation</button>
+                        </div>
+                        <div class="status-box" id="status-circulation">Waiting to start...</div>
+                    </div>
+                </div>
+
+                <!-- Excretion Module -->
+                <div class="module" id="module-excretion">
+                    <div class="simulation-area">
+                        <div class="diagram-container nephron-container">
+                            <img src="human_nephron.png" alt="Nephron" class="real-diagram">
+                            <div class="excretion-particles"></div>
+                        </div>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Ultrafiltration & Reabsorption</h3>
+                        <div class="controls-panel">
+                            <button id="btn-ultrafiltration" class="sim-btn">Start Process</button>
+                        </div>
+                        <div class="status-box" id="status-excretion">Waiting to start filtration...</div>
+                    </div>
+                </div>
+
+                <!-- Plant Transport Module -->
+                <div class="module" id="module-plant-transport">
+                    <div class="simulation-area">
+                        <div class="diagram-container vascular-container">
+                            <img src="plant_vascular_system.png" alt="Plant Vascular System" class="real-diagram">
+                            <div class="xylem-flow"></div>
+                            <div class="phloem-flow"></div>
+                        </div>
+                    </div>
+                    <div class="info-panel">
+                        <h3>Transportation in Plants</h3>
+                        <p>Xylem: Upward water flow. Phloem: Bidirectional food translocation.</p>
+                        <div class="controls-panel">
+                            <button id="btn-transpiration" class="sim-btn">Simulate Transpiration Pull</button>
+                            <button id="btn-translocation" class="sim-btn">Simulate Translocation</button>
+                        </div>
+                        <div class="status-box" id="status-plant-transport">Ready.</div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
